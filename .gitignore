@@ -20,6 +20,11 @@ yarn-error.log*
 # Runtime uploads
 server/uploads/**
 
+# Local assessment evidence and unused starter assets
+docs/
+client/src/assets/
+client/public/icons.svg
+
 # Editors and operating systems
 .vscode/
 .idea/

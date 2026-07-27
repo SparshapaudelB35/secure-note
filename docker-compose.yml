@@ -1,0 +1,58 @@
+name: secure-note
+
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: secure-note
+      POSTGRES_USER: securenote
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-development-password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U securenote -d secure-note"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [secure-note-network]
+
+  server:
+    build:
+      context: ./server
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: secure-note
+      DB_USER: securenote
+      DB_PASSWORD: ${DB_PASSWORD:-local-development-password}
+      JWT_SECRET: ${JWT_SECRET:-local-only-secret-change-before-deployment}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+      CLIENT_URL: http://localhost:8080
+      SESSION_BIND_USER_AGENT: "true"
+    command: sh -c "npm run db:sync && npm start"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - note-uploads:/app/uploads
+    ports:
+      - "5000:5000"
+    networks: [secure-note-network]
+
+  client:
+    build:
+      context: ./client
+    depends_on: [server]
+    ports:
+      - "8080:80"
+    networks: [secure-note-network]
+
+volumes:
+  postgres-data:
+  note-uploads:
+
+networks:
+  secure-note-network:
+    driver: bridge

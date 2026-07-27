@@ -24,6 +24,9 @@ server/uploads/**
 docs/
 client/src/assets/
 client/public/icons.svg
+client/.gitignore
+server/.gitignore
+server/tests/phase1.test.js
 
 # Editors and operating systems
 .vscode/

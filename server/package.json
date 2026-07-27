@@ -9,7 +9,7 @@
     "db:create": "node src/config/createDatabase.js",
     "db:sync": "node src/config/syncDatabase.js",
     "seed": "node src/seed/seed.js",
-    "test": "node --test tests/security.test.js",
+    "test": "node --test tests/security.test.js tests/security-fuzz.test.js",
     "check": "node --check src/app.js && node --check src/server.js && node --check src/config/database.js && node --check src/models/index.js && node --check src/seed/seed.js",
     "format": "prettier --no-error-on-unmatched-pattern --write \"src/**/*.js\" \"*.{js,json,md}\"",
     "format:check": "prettier --no-error-on-unmatched-pattern --check \"src/**/*.js\" \"*.{js,json,md}\""

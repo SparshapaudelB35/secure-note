@@ -1,0 +1,43 @@
+.control {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--navy);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+}
+
+.control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(85, 100, 221, 0.1);
+}
+
+.card {
+  padding: 21px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.error {
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid #ffd9dc;
+  border-radius: var(--radius);
+}
+
+.error span {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  color: #c33e4d;
+  background: #fff1f2;
+  border-radius: 50%;
+  font-weight: 800;
+}

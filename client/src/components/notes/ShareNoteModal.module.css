@@ -1,0 +1,61 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+.form > label {
+  display: grid;
+  gap: 7px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+.form input[type="text"],
+.form > label input {
+  padding: 11px 12px;
+  color: var(--navy);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+}
+.form fieldset {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  border: 0;
+}
+.form legend {
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+.form fieldset label {
+  padding: 12px;
+  display: flex;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.form fieldset label.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.form fieldset span {
+  display: flex;
+  flex-direction: column;
+}
+.form fieldset b {
+  font-size: 11px;
+}
+.form fieldset small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 8px;
+}
+.form input[type="radio"] {
+  accent-color: var(--primary);
+}
